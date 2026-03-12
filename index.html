@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gestión GBP Mensual | Chus Carvajal – Surfing Local Traffic</title>
+<meta name="description" content="Gestión profesional mensual de tu ficha de Google Business Profile. Más clientes cada mes en Google Maps."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400i&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a73e8;--red:#ea4335;--yellow:#fbbc04;--green:#34a853;
+  --ocean-light:#e8f4fd;--ocean-mid:#b3d9f7;--ocean-deep:#1a73e8;
+  --navy:#0d2a70;--dark:#072060;
+  --text:#1a1a2e;--text-muted:#4a5568;
+  --white:#fff;
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+
+/* ── WAVE ANIMATION ── */
+.wave-sep{position:relative;overflow:hidden;line-height:0;pointer-events:none;display:block}
+.wave-sep svg{position:absolute;bottom:0;left:0;display:block;width:200%;height:100%}
+@keyframes wflow{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(7,32,96,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+}
+.logo-wrap img{height:46px;width:auto;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.nav-cta{
+  background:var(--green);color:#fff;font-family:'Montserrat',sans-serif;
+  font-weight:700;font-size:.85rem;letter-spacing:.04em;
+  padding:.6rem 1.4rem;border-radius:50px;border:none;cursor:pointer;
+  text-decoration:none;transition:transform .15s,box-shadow .15s;
+  white-space:nowrap;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(52,168,83,.4)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(160deg,#0a1628 0%,#0d2a70 40%,#1a4db5 70%,#1a73e8 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 5% 0;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(26,115,232,.25) 0%,transparent 70%);
+  pointer-events:none;
+}
+/* subtle floating circles */
+.hero-bg-orb{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);
+}
+.hero-bg-orb.o1{width:600px;height:600px;top:-100px;left:-150px}
+.hero-bg-orb.o2{width:400px;height:400px;bottom:60px;right:-80px}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:50px;padding:.35rem 1rem;
+  font-size:.78rem;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:1.5rem;
+}
+.hero-tag span{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+
+h1.hero-title{
+  font-size:clamp(2.2rem,5.5vw,4rem);font-weight:900;line-height:1.1;
+  color:#fff;max-width:860px;margin:0 auto 1.2rem;letter-spacing:-.02em;
+}
+h1.hero-title em{font-style:normal;color:var(--yellow)}
+
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.2rem);font-weight:500;
+  color:rgba(255,255,255,.75);max-width:600px;margin:0 auto 2.5rem;line-height:1.6;
+}
+
+.price-pills{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.pill{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  border-radius:50px;padding:.7rem 1.8rem;text-align:center;
+  transition:background .2s,transform .2s;
+}
+.pill:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+.pill-label{display:block;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.1em}
+.pill-price{display:block;font-size:1.5rem;font-weight:900;color:#fff}
+.pill-price span{font-size:.85rem;font-weight:600;opacity:.7}
+.pill.featured{background:rgba(52,168,83,.25);border-color:var(--green)}
+.pill.featured .pill-price{color:var(--green)}
+
+.hero-cta{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:var(--green);color:#fff;
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.05rem;
+  padding:.9rem 2.2rem;border-radius:50px;text-decoration:none;
+  box-shadow:0 8px 30px rgba(52,168,83,.4);
+  transition:transform .15s,box-shadow .15s;margin-bottom:2rem;
+}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(52,168,83,.5)}
+.hero-cta svg{width:20px;height:20px;fill:#fff}
+
+.trust-bar{
+  display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;
+  padding-bottom:60px;
+}
+.trust-item{display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.65)}
+.trust-item svg{width:16px;height:16px;fill:var(--yellow)}
+
+/* hero wave bottom */
+.hero-wave{height:90px;background:transparent;margin-top:0}
+
+/* ── STATS BAR ── */
+.stats-bar{
+  background:var(--navy);
+  display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;
+  gap:0;padding:0;
+}
+.stat-item{
+  flex:1;min-width:160px;max-width:260px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem 1.5rem;border-right:1px solid rgba(255,255,255,.08);
+  text-align:center;
+}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:2rem;font-weight:900;color:var(--yellow);letter-spacing:-.02em}
+.stat-label{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.06em;margin-top:.3rem}
+
+/* ── SECTIONS ── */
+section{padding:80px 5%}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{
+  display:inline-block;font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:var(--blue);background:rgba(26,115,232,.1);
+  border-radius:50px;padding:.3rem .9rem;margin-bottom:.8rem;
+}
+h2.section-title{
+  font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.15;
+  color:var(--text);margin-bottom:.8rem;letter-spacing:-.02em;
+}
+h2.section-title em{font-style:normal;color:var(--blue)}
+.section-desc{font-size:1rem;color:var(--text-muted);max-width:580px;line-height:1.7}
+
+/* ── WHY CARDS ── */
+.why-section{background:#f7faff}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem;margin-top:3rem}
+.why-card{
+  background:#fff;border-radius:var(--r);
+  padding:1.8rem;border:1px solid #e8edf5;
+  transition:transform .2s,box-shadow .2s;
+}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,115,232,.1)}
+.why-icon{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1rem;
+}
+.why-card h3{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:.5rem}
+.why-card p{font-size:.875rem;color:var(--text-muted);line-height:1.6}
+
+/* ── PRICING ── */
+.pricing-section{background:#fff}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:3rem;max-width:800px;margin-left:auto;margin-right:auto}
+.plan-card{
+  border-radius:20px;padding:2.5rem;border:2px solid #e8edf5;
+  position:relative;transition:transform .2s,box-shadow .2s;background:#fff;
+}
+.plan-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(26,115,232,.15)}
+.plan-card.featured{border-color:var(--blue);box-shadow:0 12px 40px rgba(26,115,232,.15)}
+.plan-badge{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--blue);color:#fff;font-size:.72rem;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;padding:.35rem 1.1rem;border-radius:50px;
+  white-space:nowrap;
+}
+.plan-name{font-size:1rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem}
+.plan-price{font-size:3rem;font-weight:900;color:var(--text);line-height:1;margin-bottom:.4rem}
+.plan-price span{font-size:1rem;font-weight:600;color:var(--text-muted)}
+.plan-price-note{font-size:.8rem;color:var(--text-muted);margin-bottom:1.5rem}
+.plan-divider{height:1px;background:#e8edf5;margin:1.5rem 0}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem}
+.plan-features li{display:flex;align-items:flex-start;gap:.6rem;font-size:.875rem;color:var(--text);line-height:1.5}
+.plan-features li::before{content:'✓';color:var(--green);font-weight:900;flex-shrink:0;margin-top:.05em}
+.plan-cta{
+  display:block;width:100%;text-align:center;
+  background:var(--blue);color:#fff;
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:.95rem;
+  padding:.9rem;border-radius:50px;text-decoration:none;
+  transition:background .15s,transform .15s;
+}
+.plan-cta:hover{background:#1557b0;transform:translateY(-2px)}
+.plan-card.featured .plan-cta{background:var(--green)}
+.plan-card.featured .plan-cta:hover{background:#27a047}
+
+/* ── INCLUDED ── */
+.included-section{background:#f7faff}
+.included-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-top:3rem}
+.included-col{background:#fff;border-radius:var(--r);padding:1.8rem;border:1px solid #e8edf5}
+.included-col h3{font-size:.9rem;font-weight:800;color:var(--text);margin-bottom:1rem;padding-bottom:.7rem;border-bottom:2px solid var(--blue)}
+.included-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.included-col li{font-size:.82rem;color:var(--text-muted);padding-left:1rem;position:relative;line-height:1.5}
+.included-col li::before{content:'›';position:absolute;left:0;color:var(--blue);font-weight:900}
+
+/* ── FICHA ADICIONAL ── */
+.ficha-section{background:#fff}
+.ficha-card{
+  max-width:720px;margin:2rem auto 0;
+  background:linear-gradient(135deg,#f0f7ff 0%,#e8f3ff 100%);
+  border:2px solid rgba(26,115,232,.2);border-radius:20px;
+  padding:2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;
+}
+.ficha-icon{font-size:3.5rem;flex-shrink:0}
+.ficha-content h3{font-size:1.4rem;font-weight:900;color:var(--text);margin-bottom:.5rem}
+.ficha-content p{font-size:.9rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.2rem}
+.ficha-price{font-size:2.2rem;font-weight:900;color:var(--blue)}
+.ficha-price span{font-size:.9rem;font-weight:600;color:var(--text-muted)}
+.ficha-cta{
+  display:inline-block;background:var(--blue);color:#fff;
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:.9rem;
+  padding:.7rem 1.8rem;border-radius:50px;text-decoration:none;margin-left:auto;
+  transition:background .15s,transform .15s;flex-shrink:0;align-self:center;
+}
+.ficha-cta:hover{background:#1557b0;transform:translateY(-2px)}
+
+/* ── ADDONS ── */
+.addons-section{background:#f7faff}
+.addons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.addon-card{
+  background:#fff;border-radius:var(--r);padding:2rem;
+  border:1px solid #e8edf5;text-align:center;
+  transition:transform .2s,box-shadow .2s;
+}
+.addon-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,115,232,.1)}
+.addon-icon{font-size:2.5rem;margin-bottom:1rem}
+.addon-name{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:.5rem}
+.addon-desc{font-size:.82rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.2rem}
+.addon-price{font-size:1.5rem;font-weight:900;color:var(--blue);margin-bottom:1.2rem}
+.addon-cta{
+  display:inline-block;background:rgba(26,115,232,.1);color:var(--blue);
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;
+  padding:.5rem 1.2rem;border-radius:50px;text-decoration:none;
+  transition:background .15s,color .15s;
+}
+.addon-cta:hover{background:var(--blue);color:#fff}
+
+/* ── FAQ ── */
+.faq-section{background:#fff}
+.faq-list{max-width:740px;margin:3rem auto 0;display:flex;flex-direction:column;gap:1rem}
+.faq-item{border:1px solid #e8edf5;border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 1.5rem;font-family:'Montserrat',sans-serif;
+  font-size:.95rem;font-weight:700;color:var(--text);gap:1rem;
+}
+.faq-q svg{width:20px;height:20px;flex-shrink:0;transition:transform .3s;color:var(--blue)}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.5rem 1.2rem;font-size:.875rem;color:var(--text-muted);line-height:1.7}
+.faq-item.open .faq-a{display:block}
+
+/* ── FINAL CTA ── */
+.cta-section{
+  background:linear-gradient(135deg,#072060 0%,#0d2a70 50%,#1a4db5 100%);
+  text-align:center;padding:100px 5%;position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(26,115,232,.3) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-section .section-inner{position:relative;z-index:1}
+.cta-section h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:1rem;letter-spacing:-.02em}
+.cta-section h2 em{font-style:normal;color:var(--yellow)}
+.cta-section p{font-size:1rem;color:rgba(255,255,255,.75);max-width:560px;margin:0 auto 2.5rem;line-height:1.7}
+.cta-main{
+  display:inline-flex;align-items:center;gap:.7rem;
+  background:var(--green);color:#fff;
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.1rem;
+  padding:1rem 2.5rem;border-radius:50px;text-decoration:none;
+  box-shadow:0 10px 40px rgba(52,168,83,.4);
+  transition:transform .15s,box-shadow .15s;margin-bottom:1.5rem;
+}
+.cta-main:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(52,168,83,.5)}
+.cta-main svg{width:22px;height:22px;fill:#fff}
+.cta-note{font-size:.8rem;color:rgba(255,255,255,.5)}
+
+/* ── FOOTER ── */
+footer{
+  background:#050e1f;color:rgba(255,255,255,.5);
+  text-align:center;padding:2rem 5%;font-size:.8rem;line-height:1.8;
+}
+footer a{color:rgba(255,255,255,.6);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  width:60px;height:60px;border-radius:50%;
+  background:#25d366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,.5);
+  text-decoration:none;transition:transform .15s,box-shadow .15s;
+  animation:waBounce 3s ease-in-out infinite 2s;
+}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 10px 36px rgba(37,211,102,.6);animation:none}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@keyframes waBounce{0%,80%,100%{transform:scale(1)}90%{transform:scale(1.08)}}
+
+/* ── SCROLL REVEAL ── */
+.r{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.r.on{opacity:1;transform:none}
+.r.d1{transition-delay:.1s}.r.d2{transition-delay:.2s}.r.d3{transition-delay:.3s}
+.r.d4{transition-delay:.4s}.r.d5{transition-delay:.5s}.r.d6{transition-delay:.6s}
+
+@media(max-width:768px){
+  nav{padding:0 4%}
+  .logo-wrap img{height:38px}
+  .nav-cta{font-size:.78rem;padding:.55rem 1.1rem}
+  section{padding:60px 5%}
+  .stat-item{min-width:140px;padding:1.5rem 1rem}
+  .stat-num{font-size:1.6rem}
+  .ficha-card{flex-direction:column;text-align:center}
+  .ficha-cta{margin-left:0}
+  .wa-float{width:52px;height:52px;bottom:20px;right:20px}
+  .wa-float svg{width:28px;height:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo-wrap" aria-label="Chus Carvajal">
+    <img src="ASSETS/logo chus.png" alt="Chus Carvajal Surfing Local Traffic"/>
+  </a>
+  <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20gesti%C3%B3n%20mensual%20de%20mi%20GBP" class="nav-cta" target="_blank" rel="noopener">Quiero Más Clientes →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-orb o1"></div>
+  <div class="hero-bg-orb o2"></div>
+
+  <div class="hero-tag r">
+    <span></span> Gestión Mensual de Google Business Profile
+  </div>
+
+  <h1 class="hero-title r d1">
+    Domina tu <em>Google Maps</em><br>Cada Mes, Sin Parar
+  </h1>
+
+  <p class="hero-sub r d2">
+    Tu ficha en Google es tu escaparate digital 24/7.<br>
+    Yo me encargo de que siempre esté optimizada, activa y convirtiendo clientes.
+  </p>
+
+  <div class="price-pills r d3">
+    <div class="pill">
+      <span class="pill-label">Sin Web</span>
+      <span class="pill-price">€300<span>/mes</span></span>
+    </div>
+    <div class="pill featured">
+      <span class="pill-label">Con Web</span>
+      <span class="pill-price">€500<span>/mes</span></span>
+    </div>
+  </div>
+
+  <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20gesti%C3%B3n%20mensual%20de%20mi%20GBP" class="hero-cta r d4" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Empezar Ahora por WhatsApp
+  </a>
+
+  <div class="trust-bar r d5">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Especialista SEO Local
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Resultados en 30 días
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Sin contratos anuales
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: hero → stats -->
+<div class="wave-sep" style="height:90px;background:linear-gradient(135deg,#0a1628 0%,#1a4db5 100%)">
+  <svg viewBox="0 0 2880 90" preserveAspectRatio="none" style="animation:wflow 8s linear infinite;opacity:.5">
+    <path d="M0,55 C240,15 480,80 720,50 C960,20 1200,75 1440,45 C1680,15 1920,72 2160,50 C2400,28 2640,78 2880,55 L2880,90 L0,90 Z" fill="#0d2a70"/>
+  </svg>
+  <svg viewBox="0 0 2880 90" preserveAspectRatio="none" style="animation:wflow 5.5s linear infinite">
+    <path d="M0,60 C300,25 600,82 900,55 C1200,28 1500,78 1800,52 C2100,26 2400,80 2700,58 C2760,54 2820,56 2880,60 L2880,90 L0,90 Z" fill="#0d2a70"/>
+    <path d="M0,60 C300,25 600,82 900,55 C1200,28 1500,78 1800,52 C2100,26 2400,80 2700,58 C2760,54 2820,56 2880,60" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2.5"/>
+  </svg>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item r">
+    <div class="stat-num">+150%</div>
+    <div class="stat-label">Visibilidad Media</div>
+  </div>
+  <div class="stat-item r d1">
+    <div class="stat-num">Top 3</div>
+    <div class="stat-label">Local Pack Google</div>
+  </div>
+  <div class="stat-item r d2">
+    <div class="stat-num">+80%</div>
+    <div class="stat-label">Más Llamadas</div>
+  </div>
+  <div class="stat-item r d3">
+    <div class="stat-num">4.8★</div>
+    <div class="stat-label">Valoración Media</div>
+  </div>
+</div>
+
+<!-- WAVE: stats → why -->
+<div class="wave-sep" style="height:70px;background:#0d2a70">
+  <svg viewBox="0 0 2880 70" preserveAspectRatio="none" style="animation:wflow 6s linear infinite;opacity:.6">
+    <path d="M0,42 C360,12 720,65 1080,38 C1440,11 1800,60 2160,38 C2520,16 2760,55 2880,42 L2880,70 L0,70 Z" fill="#f7faff"/>
+  </svg>
+  <svg viewBox="0 0 2880 70" preserveAspectRatio="none" style="animation:wflow 4s linear infinite">
+    <path d="M0,48 C280,18 560,65 840,44 C1120,23 1400,62 1680,42 C1960,22 2240,65 2520,44 C2640,36 2760,52 2880,48 L2880,70 L0,70 Z" fill="#f7faff"/>
+  </svg>
+</div>
+
+<!-- WHY SECTION -->
+<section class="why-section">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:.5rem">
+      <span class="section-tag r">¿Por Qué Gestión Continua?</span>
+    </div>
+    <h2 class="section-title r d1" style="text-align:center">El algoritmo no descansa.<br><em>Tú tampoco deberías.</em></h2>
+    <p class="section-desc r d2" style="text-align:center;margin:0 auto 0">
+      Google actualiza constantemente cómo posiciona los negocios locales. Una ficha abandonada pierde posiciones cada semana.
+    </p>
+
+    <div class="cards-grid">
+      <div class="why-card r d1">
+        <div class="why-icon" style="background:#e8f5e9"><span>📈</span></div>
+        <h3>Posicionamiento Sostenido</h3>
+        <p>El 34% de negocios locales aparecen en más de 1.000 búsquedas/mes gracias a optimización continua. Sin gestión, ese número cae.</p>
+      </div>
+      <div class="why-card r d2">
+        <div class="why-icon" style="background:#fff3e0"><span>⭐</span></div>
+        <h3>Reseñas que Venden</h3>
+        <p>El 83% de consumidores lee reseñas antes de comprar. Responderlas correctamente y a tiempo puede valer hasta 9% más de ingresos.</p>
+      </div>
+      <div class="why-card r d3">
+        <div class="why-icon" style="background:#e3f2fd"><span>🗺️</span></div>
+        <h3>Local Pack Garantizado</h3>
+        <p>Los 3 primeros resultados del mapa se llevan el 90% de los clics. Te mantengo ahí con actualizaciones y señales constantes.</p>
+      </div>
+      <div class="why-card r d4">
+        <div class="why-icon" style="background:#fce4ec"><span>🛡️</span></div>
+        <h3>Protección Anti-Hackeo</h3>
+        <p>En 2025 se documentaron +265 casos de secuestro de fichas GBP. Con gestión activa monitorizo cambios no autorizados en tiempo real.</p>
+      </div>
+      <div class="why-card r d5">
+        <div class="why-icon" style="background:#f3e5f5"><span>🤖</span></div>
+        <h3>Visible en Google AI</h3>
+        <p>Google AI Overview prioriza fichas completas y activas. Si no cuidas tu perfil, eres invisible para la búsqueda del futuro.</p>
+      </div>
+      <div class="why-card r d6">
+        <div class="why-icon" style="background:#e0f7fa"><span>📊</span></div>
+        <h3>Datos e Informes Reales</h3>
+        <p>Cada mes recibes un informe con impresiones, clics, llamadas y acciones. El 56% de las visitas al perfil acaban en tu web o en una llamada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: why → pricing -->
+<div class="wave-sep" style="height:80px;background:#f7faff">
+  <svg viewBox="0 0 2880 80" preserveAspectRatio="none" style="animation:wflow 9s linear infinite;opacity:.55">
+    <path d="M0,50 C320,15 640,72 960,45 C1280,18 1600,70 1920,45 C2240,20 2560,68 2880,50 L2880,80 L0,80 Z" fill="#fff"/>
+  </svg>
+  <svg viewBox="0 0 2880 80" preserveAspectRatio="none" style="animation:wflow 5s linear infinite">
+    <path d="M0,55 C400,20 800,75 1200,50 C1600,25 2000,72 2400,50 C2600,38 2740,60 2880,55 L2880,80 L0,80 Z" fill="#fff"/>
+    <path d="M0,55 C400,20 800,75 1200,50 C1600,25 2000,72 2400,50 C2600,38 2740,60 2880,55" fill="none" stroke="rgba(26,115,232,.2)" stroke-width="2"/>
+  </svg>
+</div>
+
+<!-- PRICING -->
+<section class="pricing-section">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <span class="section-tag r">Elige tu Paquete</span>
+      <h2 class="section-title r d1" style="text-align:center">Invierte en tu <em>visibilidad local</em></h2>
+      <p class="section-desc r d2" style="text-align:center;margin:0 auto 0">
+        Sin permanencia. Sin sorpresas. Todo incluido cada mes.
+      </p>
+    </div>
+
+    <div class="plans-grid">
+      <!-- Plan Sin Web -->
+      <div class="plan-card r d2">
+        <div class="plan-name">Sin Web</div>
+        <div class="plan-price">€300<span>/mes</span></div>
+        <p class="plan-price-note">Facturación mensual · Sin permanencia</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Optimización completa de ficha GBP</li>
+          <li>Publicaciones semanales en Google</li>
+          <li>Gestión y respuesta de reseñas</li>
+          <li>Actualización de fotos y vídeos</li>
+          <li>Seguimiento de posición en Maps</li>
+          <li>Informe mensual de rendimiento</li>
+          <li>Alertas de cambios no autorizados</li>
+          <li>Soporte directo por WhatsApp</li>
+        </ul>
+        <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20quiero%20el%20plan%20Sin%20Web%20por%20%E2%82%AC300%2Fmes" class="plan-cta" target="_blank" rel="noopener">Empezar Sin Web →</a>
+      </div>
+
+      <!-- Plan Con Web -->
+      <div class="plan-card featured r d3">
+        <div class="plan-badge">Más Completo</div>
+        <div class="plan-name">Con Web</div>
+        <div class="plan-price">€500<span>/mes</span></div>
+        <p class="plan-price-note">Facturación mensual · Sin permanencia</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Todo lo del plan Sin Web</li>
+          <li>Gestión y actualización de tu web</li>
+          <li>Publicaciones en blog SEO mensual</li>
+          <li>Optimización de páginas clave</li>
+          <li>Link building local básico</li>
+          <li>Landing pages de campaña</li>
+          <li>Integración web-GBP total</li>
+          <li>Estrategia SEO local combinada</li>
+        </ul>
+        <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20quiero%20el%20plan%20Con%20Web%20por%20%E2%82%AC500%2Fmes" class="plan-cta" target="_blank" rel="noopener">Empezar Con Web →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: pricing → included -->
+<div class="wave-sep" style="height:75px;background:#fff">
+  <svg viewBox="0 0 2880 75" preserveAspectRatio="none" style="animation:wflow 7s linear infinite;opacity:.6">
+    <path d="M0,45 C360,12 720,68 1080,40 C1440,12 1800,65 2160,40 C2520,15 2760,60 2880,45 L2880,75 L0,75 Z" fill="#f7faff"/>
+  </svg>
+  <svg viewBox="0 0 2880 75" preserveAspectRatio="none" style="animation:wflow 4.5s linear infinite">
+    <path d="M0,52 C480,18 960,72 1440,48 C1920,24 2400,70 2880,52 L2880,75 L0,75 Z" fill="#f7faff"/>
+  </svg>
+</div>
+
+<!-- INCLUDED DETAIL -->
+<section class="included-section">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <span class="section-tag r">Detalle del Servicio</span>
+      <h2 class="section-title r d1" style="text-align:center">Qué Incluye la <em>Gestión Mensual</em></h2>
+    </div>
+
+    <div class="included-grid">
+      <div class="included-col r d1">
+        <h3>🔧 Optimización</h3>
+        <ul>
+          <li>Categorías primarias y secundarias</li>
+          <li>Descripción con keywords locales</li>
+          <li>Horarios y atributos actualizados</li>
+          <li>Productos y servicios activos</li>
+          <li>Menú o carta (si aplica)</li>
+        </ul>
+      </div>
+      <div class="included-col r d2">
+        <h3>📝 Contenido</h3>
+        <ul>
+          <li>4 publicaciones al mes</li>
+          <li>Fotos de calidad profesional</li>
+          <li>Ofertas y novedades</li>
+          <li>Posts de eventos locales</li>
+          <li>Preguntas y respuestas (Q&A)</li>
+        </ul>
+      </div>
+      <div class="included-col r d3">
+        <h3>⭐ Reseñas</h3>
+        <ul>
+          <li>Respuesta a todas las reseñas</li>
+          <li>Estrategia para conseguir más</li>
+          <li>Gestión de reseñas negativas</li>
+          <li>Solicitud de eliminación si procede</li>
+          <li>Monitorización de puntuación</li>
+        </ul>
+      </div>
+      <div class="included-col r d4">
+        <h3>📊 Informes</h3>
+        <ul>
+          <li>Informe mensual completo</li>
+          <li>Impresiones y búsquedas</li>
+          <li>Llamadas y visitas a web</li>
+          <li>Evolución del ranking Maps</li>
+          <li>Recomendaciones de mejora</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: included → ficha -->
+<div class="wave-sep" style="height:70px;background:#f7faff">
+  <svg viewBox="0 0 2880 70" preserveAspectRatio="none" style="animation:wflow 6.5s linear infinite;opacity:.55">
+    <path d="M0,42 C300,10 600,65 900,38 C1200,11 1500,62 1800,38 C2100,14 2400,60 2700,38 C2760,34 2820,40 2880,42 L2880,70 L0,70 Z" fill="#fff"/>
+  </svg>
+  <svg viewBox="0 0 2880 70" preserveAspectRatio="none" style="animation:wflow 4s linear infinite">
+    <path d="M0,48 C360,18 720,65 1080,42 C1440,19 1800,64 2160,42 C2520,20 2760,58 2880,48 L2880,70 L0,70 Z" fill="#fff"/>
+  </svg>
+</div>
+
+<!-- FICHA ADICIONAL -->
+<section class="ficha-section">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <span class="section-tag r">¿Tienes Más Locales?</span>
+      <h2 class="section-title r d1" style="text-align:center">Ficha <em>Adicional</em></h2>
+    </div>
+
+    <div class="ficha-card r d2">
+      <div class="ficha-icon">📍</div>
+      <div class="ficha-content">
+        <h3>Cada local adicional</h3>
+        <p>¿Tienes más de un establecimiento o punto de venta? Añade la gestión de cada ficha extra a tu plan actual con un precio especial. Misma calidad, mismo nivel de atención.</p>
+        <div class="ficha-price">€250<span>/mes por ficha</span></div>
+      </div>
+      <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20tengo%20m%C3%A1s%20de%20una%20ficha%20y%20quiero%20informaci%C3%B3n" class="ficha-cta" target="_blank" rel="noopener">Consultar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: ficha → addons -->
+<div class="wave-sep" style="height:80px;background:#fff">
+  <svg viewBox="0 0 2880 80" preserveAspectRatio="none" style="animation:wflow 8s linear infinite;opacity:.5">
+    <path d="M0,50 C400,15 800,72 1200,45 C1600,18 2000,68 2400,45 C2640,30 2760,58 2880,50 L2880,80 L0,80 Z" fill="#f7faff"/>
+  </svg>
+  <svg viewBox="0 0 2880 80" preserveAspectRatio="none" style="animation:wflow 5s linear infinite">
+    <path d="M0,55 C320,22 640,75 960,50 C1280,25 1600,72 1920,50 C2240,28 2560,70 2880,55 L2880,80 L0,80 Z" fill="#f7faff"/>
+  </svg>
+</div>
+
+<!-- ADDONS -->
+<section class="addons-section">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <span class="section-tag r">Potencia tu Gestión</span>
+      <h2 class="section-title r d1" style="text-align:center">Servicios <em>Complementarios</em></h2>
+      <p class="section-desc r d2" style="text-align:center;margin:0 auto 2rem">Añade lo que necesites. Cada servicio está diseñado para multiplicar tus resultados.</p>
+    </div>
+
+    <div class="addons-grid">
+      <div class="addon-card r d1">
+        <div class="addon-icon">✅</div>
+        <div class="addon-name">Verificación GBP</div>
+        <div class="addon-desc">Tu ficha no está verificada en Google y no puedes gestionarla. Me encargo de todo el proceso de principio a fin.</div>
+        <div class="addon-price">€197 <span style="font-size:.8rem;font-weight:600;color:var(--text-muted)">único pago</span></div>
+        <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20necesito%20verificar%20mi%20ficha%20de%20Google" class="addon-cta" target="_blank" rel="noopener">Verificar mi Ficha →</a>
+      </div>
+      <div class="addon-card r d2">
+        <div class="addon-icon">🌐</div>
+        <div class="addon-name">Creación de Web</div>
+        <div class="addon-desc">Web profesional optimizada para SEO local, rápida, segura y adaptada a tu negocio. Lista para conectar con tu GBP.</div>
+        <div class="addon-price">desde €800 <span style="font-size:.8rem;font-weight:600;color:var(--text-muted)">único pago</span></div>
+        <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20me%20interesa%20crear%20una%20web%20para%20mi%20negocio" class="addon-cta" target="_blank" rel="noopener">Más Información →</a>
+      </div>
+      <div class="addon-card r d3">
+        <div class="addon-icon">📋</div>
+        <div class="addon-name">Citaciones Locales</div>
+        <div class="addon-desc">Construcción y auditoría de citaciones en los directorios locales más importantes de España. Señales de autoridad para Maps.</div>
+        <div class="addon-price">€250 <span style="font-size:.8rem;font-weight:600;color:var(--text-muted)">único pago</span></div>
+        <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20quiero%20informaci%C3%B3n%20sobre%20citaciones%20locales" class="addon-cta" target="_blank" rel="noopener">Quiero Citaciones →</a>
+      </div>
+      <div class="addon-card r d4">
+        <div class="addon-icon">🚀</div>
+        <div class="addon-name">Tráfico GBP</div>
+        <div class="addon-desc">Estrategia avanzada para multiplicar las visitas a tu ficha de Google. Más impresiones, más llamadas, más clientes.</div>
+        <div class="addon-price" style="color:var(--blue)">Consultar</div>
+        <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20quiero%20informaci%C3%B3n%20sobre%20tr%C3%A1fico%20GBP" class="addon-cta" target="_blank" rel="noopener">Consultar Precio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: addons → faq -->
+<div class="wave-sep" style="height:75px;background:#f7faff">
+  <svg viewBox="0 0 2880 75" preserveAspectRatio="none" style="animation:wflow 7s linear infinite;opacity:.55">
+    <path d="M0,46 C480,14 960,70 1440,44 C1920,18 2400,68 2880,46 L2880,75 L0,75 Z" fill="#fff"/>
+  </svg>
+  <svg viewBox="0 0 2880 75" preserveAspectRatio="none" style="animation:wflow 4.5s linear infinite">
+    <path d="M0,52 C360,20 720,72 1080,48 C1440,24 1800,70 2160,48 C2520,26 2760,62 2880,52 L2880,75 L0,75 Z" fill="#fff"/>
+  </svg>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <span class="section-tag r">Preguntas Frecuentes</span>
+      <h2 class="section-title r d1" style="text-align:center">Todo lo que necesitas <em>saber</em></h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item r d1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Hay permanencia mínima?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">No. Trabajamos mes a mes. Puedes cancelar en cualquier momento con 15 días de antelación. Sin penalizaciones, sin letras pequeñas.</div>
+      </div>
+      <div class="faq-item r d2">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Cuánto tiempo tarda en verse resultados?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Los primeros cambios en visibilidad suelen notarse en 30-60 días. El crecimiento sostenido se consolida a partir del tercer mes. Cada caso es diferente, pero trabajamos con objetivos claros desde el primer día.</div>
+      </div>
+      <div class="faq-item r d3">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Cuál es la diferencia entre el plan Sin Web y Con Web?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">El plan <strong>Sin Web (€300/mes)</strong> se centra exclusivamente en tu ficha de Google Business Profile: optimización, publicaciones, reseñas, fotos e informes mensuales. Es ideal si ya tienes web o no la necesitas.<br><br>El plan <strong>Con Web (€500/mes)</strong> incluye todo lo anterior más la gestión y actualización de tu web, publicaciones en blog optimizadas para SEO, mejora de páginas clave y una estrategia combinada web + GBP que maximiza tu visibilidad local. Si tienes web, este plan saca mucho más partido a ambos canales a la vez.</div>
+      </div>
+      <div class="faq-item r d4">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Necesito darte acceso a mi cuenta de Google?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Solo necesito acceso de gestión a tu ficha de Google Business Profile, no a tu cuenta de Google completa. El proceso es sencillo y te guío paso a paso. Tu cuenta siempre es tuya.</div>
+      </div>
+      <div class="faq-item r d5">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Funciona para cualquier tipo de negocio?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Sí. Restaurantes, clínicas, talleres, tiendas, despachos profesionales, gimnasios… si tienes un negocio local en España y quieres más clientes desde Google Maps, este servicio es para ti.</div>
+      </div>
+      <div class="faq-item r d6">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Cómo empezamos?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Escríbeme por WhatsApp, hacemos una llamada de 20 minutos sin compromiso donde analizo tu situación actual, te explico qué haría y cómo podría mejorar tu visibilidad. Si encajamos, empezamos la semana siguiente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: faq → cta -->
+<div class="wave-sep" style="height:90px;background:#fff">
+  <svg viewBox="0 0 2880 90" preserveAspectRatio="none" style="animation:wflow 8s linear infinite;opacity:.5">
+    <path d="M0,55 C360,18 720,80 1080,50 C1440,20 1800,75 2160,50 C2520,25 2760,72 2880,55 L2880,90 L0,90 Z" fill="#072060"/>
+  </svg>
+  <svg viewBox="0 0 2880 90" preserveAspectRatio="none" style="animation:wflow 5.5s linear infinite">
+    <path d="M0,62 C400,25 800,82 1200,55 C1600,28 2000,78 2400,55 C2640,40 2760,65 2880,62 L2880,90 L0,90 Z" fill="#072060"/>
+    <path d="M0,62 C400,25 800,82 1200,55 C1600,28 2000,78 2400,55 C2640,40 2760,65 2880,62" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2.5"/>
+  </svg>
+</div>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="section-inner">
+    <h2 class="r">Tu competencia ya está<br><em>apareciendo donde tú no estás</em></h2>
+    <p class="r d1">
+      Cada día sin gestión activa es un cliente que se va a otro. El 97% de los usuarios buscan negocios locales online. ¿Cuántos te están perdiendo a ti ahora mismo?
+    </p>
+    <a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20gesti%C3%B3n%20mensual%20de%20mi%20GBP" class="cta-main r d2" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Hablar con Chus Ahora
+    </a>
+    <div class="cta-note r d3">Respuesta en menos de 24 horas · Sin compromiso · Primera consulta gratis</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:.5rem">
+    <strong style="color:rgba(255,255,255,.8)">Chus Carvajal</strong> · Experto SEO Local · Surfing Local Traffic
+  </p>
+  <p>
+    <a href="https://wa.me/34671427811" target="_blank" rel="noopener">+34 671 427 811</a>
+    · © 2025 Todos los derechos reservados
+  </p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/34671427811?text=Hola%20Chus%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20gesti%C3%B3n%20mensual%20de%20mi%20GBP" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp Chus Carvajal">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// FAQ toggle
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el=>el.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// Scroll reveal
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+
+// Animate stat numbers on scroll
+const statNums=document.querySelectorAll('.stat-num');
+const statsObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=el.textContent;
+      statsObs.unobserve(el);
+      // simple flash-in with scale
+      el.style.transform='scale(1.2)';
+      el.style.transition='transform .4s ease';
+      setTimeout(()=>el.style.transform='scale(1)',400);
+    }
+  });
+},{threshold:.5});
+statNums.forEach(el=>statsObs.observe(el));
+</script>
+</body>
+</html>
